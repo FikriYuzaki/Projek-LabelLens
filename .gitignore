@@ -22,8 +22,10 @@ frontend/build/
 *.log
 npm-debug.log*
 
-# OS & Editor
+# OS, Editor, & Tooling artifacts
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
+.playwright-mcp/

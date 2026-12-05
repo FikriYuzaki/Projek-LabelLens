@@ -4,11 +4,25 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+_BACKEND_ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+if _BACKEND_ENV_PATH.exists():
+    load_dotenv(dotenv_path=_BACKEND_ENV_PATH, override=False)
 
 
 def _parse_origins(raw: str) -> list[str]:
-    origins = [item.strip() for item in raw.split(",") if item.strip()]
-    return origins or ["http://localhost:5173", "http://127.0.0.1:5173"]
+    origins = [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+    base = origins or ["http://localhost:5173", "http://127.0.0.1:5173"]
+    for env_key in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        host = os.getenv(env_key, "").strip().rstrip("/")
+        if host:
+            origin = host if host.startswith(("http://", "https://")) else f"https://{host}"
+            if origin not in base:
+                base.append(origin)
+    return base
 
 
 @dataclass(frozen=True)

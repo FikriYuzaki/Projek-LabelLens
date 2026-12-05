@@ -17,10 +17,36 @@ Projek-LabelLens/
 ├── AGENTS.md           # Panduan kerja AI coding agent & sub-agent
 ├── DESIGN.md           # Sistem desain 3-lapis (ui-ux-pro-max + anti-slop)
 ├── README.md
+├── vercel.json         # Routing single-domain Vercel (/api/* -> FastAPI, lainnya -> frontend/dist)
+├── requirements.txt    # Dependensi Python untuk fungsi serverless Vercel
+├── api/
+│   └── index.py        # Entrypoint Python serverless yang mengekspos aplikasi FastAPI
 ├── backend/            # FastAPI + Pydantic + Pillow + Gemini API + unit tests
 ├── frontend/           # React + Vite + Tailwind CSS
 └── docs/               # Konsep proyek & rencana pengujian
 ```
+
+## Deploy ke Vercel (Single Domain)
+
+Proyek ini sudah dikonfigurasi agar frontend Vite dan backend FastAPI berjalan pada **satu domain Vercel** tanpa masalah CORS dan tanpa membocorkan API key ke browser:
+
+- Semua permintaan `/api/*` diarahkan ke `api/index.py` (FastAPI).
+- Seluruh rute frontend diarahkan ke hasil build Vite di `frontend/dist`.
+- Mode `[CONTOH]` dan fitur perbandingan tetap dapat diuji langsung meskipun `GEMINI_API_KEY` belum diisi di dashboard Vercel.
+
+### Environment Variables di Vercel
+
+Atur variabel berikut pada **Project Settings > Environment Variables** di dashboard Vercel:
+
+| Variabel | Wajib | Default | Keterangan |
+|---|---|---|---|
+| `GEMINI_API_KEY` | Ya (untuk scan live) | *(kosong)* | API key Google Gemini (hanya dibaca di backend serverless) |
+| `GEMINI_MODEL` | Opsional | `gemini-2.5-flash` | Nama model multimodal Gemini |
+| `MAX_FILE_SIZE_MB` | Opsional | `10` | Batas ukuran per gambar (MB) |
+| `MAX_IMAGES_PER_REQUEST` | Opsional | `5` | Jumlah maksimum gambar per analisis |
+| `MAX_IMAGE_DIMENSION` | Opsional | `2048` | Resolusi maksimum sisi terpanjang setelah optimasi |
+| `REQUEST_TIMEOUT_SECONDS` | Opsional | `45` | Timeout panggilan ke Gemini API (detik) |
+| `ALLOWED_ORIGINS` | Opsional | `http://localhost:5173,http://127.0.0.1:5173` | Origin tambahan bila diperlukan (domain Vercel otomatis didukung) |
 
 ## Menjalankan Secara Lokal
 

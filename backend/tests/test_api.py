@@ -228,6 +228,36 @@ class LabelLensBackendTests(unittest.TestCase):
             GeminiLabelAnalyzer.parse_and_validate_response(empty_api_json)
         self.assertEqual(ctx.exception.code, "UNREADABLE_LABEL")
 
+    def test_missing_gemini_api_key_returns_friendly_503(self) -> None:
+        unconfigured_settings = Settings(gemini_api_key="")
+        self.app.dependency_overrides[get_settings] = lambda: unconfigured_settings
+        img = _make_test_image_bytes("PNG")
+        res = self.client.post(
+            "/api/analyze-label",
+            files=[("images", ("label.png", img, "image/png"))],
+        )
+        self.assertEqual(res.status_code, 503)
+        body = res.json()
+        self.assertFalse(body["success"])
+        self.assertEqual(body["error"]["code"], "AI_SERVICE_ERROR")
+        self.assertIn("GEMINI_API_KEY", body["error"]["message"])
+        self.assertIn("[CONTOH]", body["error"]["message"])
+
+    def test_vercel_entrypoint_exports_fastapi_app(self) -> None:
+        import importlib.util
+        from pathlib import Path
+
+        entrypoint = Path(__file__).resolve().parents[2] / "api" / "index.py"
+        self.assertTrue(entrypoint.exists(), "api/index.py harus tersedia untuk deployment Vercel")
+        spec = importlib.util.spec_from_file_location("vercel_api_index", entrypoint)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        vercel_client = TestClient(module.app)
+        res = vercel_client.get("/api/health")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["status"], "ok")
+
 
 if __name__ == "__main__":
     unittest.main()

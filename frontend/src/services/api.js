@@ -1,5 +1,5 @@
 /**
- * LabelLens AI — Frontend API client & client-side file validation
+ * LabelLens AI: Frontend API client & client-side file validation
  */
 
 export const MAX_FILE_SIZE_MB = 10;
@@ -76,6 +76,12 @@ export async function analyzeLabelImages(files, language = 'id', signal) {
   try {
     payload = await response.json();
   } catch {
+    if (response.status === 413) {
+      throw {
+        code: 'FILE_TOO_LARGE',
+        message: 'Ukuran total unggahan terlalu besar untuk server. Kurangi jumlah foto atau perkecil resolusi gambar lalu coba lagi.',
+      };
+    }
     throw {
       code: 'INVALID_AI_RESPONSE',
       message: 'Respons server tidak valid. Silakan coba lagi.',

@@ -14,7 +14,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description="Smart Product Label Analyzer — Multimodal AI + OCR tanpa database.",
+        description="Smart Product Label Analyzer: Multimodal AI dan OCR tanpa database.",
     )
 
     app.add_middleware(

@@ -106,7 +106,7 @@ export const SAMPLE_ANALYSES = [
     ],
     general_explanation: [
       'Komposisi utama adalah air dan oat 10%, ditambah minyak kanola untuk tekstur creamy saat dibuat busa kopi.',
-      'Label mencantumkan nilai gizi dalam dua basis berbeda: per sajian (200 ml) dan energi per 100 ml — pastikan membandingkan pada basis yang sama.',
+      'Label mencantumkan nilai gizi dalam dua basis berbeda: per sajian (200 ml) dan energi per 100 ml. Pastikan membandingkan pada basis yang sama.',
     ],
     term_explanations: [
       {
@@ -267,7 +267,7 @@ export const SAMPLE_ANALYSES = [
     product_category: 'Bumbu pasta siap pakai',
     serving_information: {
       serving_size: null,
-      servings_per_package: 'Untuk 4–5 porsi masak (kemasan 50 g)',
+      servings_per_package: 'Untuk 4 sampai 5 porsi masak (kemasan 50 g)',
     },
     nutrition_facts: [],
     ingredients: [
@@ -293,7 +293,7 @@ export const SAMPLE_ANALYSES = [
     ],
     general_explanation: [
       'Foto ini hanya memuat daftar komposisi tanpa tabel nilai gizi; sistem tidak mengarang angka nutrisi dan menandainya sebagai tidak tersedia.',
-      'Peringatan alergen tidak terdeteksi pada teks yang terbaca — bukan berarti produk pasti bebas alergen.',
+      'Peringatan alergen tidak terdeteksi pada teks yang terbaca. Kondisi ini bukan berarti produk pasti tidak mengandung alergen.',
     ],
     term_explanations: [
       {

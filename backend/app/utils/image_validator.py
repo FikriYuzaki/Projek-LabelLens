@@ -62,6 +62,12 @@ def validate_and_prepare_image(
         with Image.open(io.BytesIO(raw_bytes)) as img_check:
             detected_format = (img_check.format or "").upper()
             img_check.verify()
+    except Image.DecompressionBombError as exc:
+        raise ImageValidationError(
+            code="FILE_TOO_LARGE",
+            message="Resolusi piksel gambar terlalu besar untuk diproses dengan aman.",
+            status_code=413,
+        ) from exc
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise ImageValidationError(
             code="INVALID_IMAGE",

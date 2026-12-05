@@ -87,7 +87,11 @@ class GeminiLabelAnalyzer:
         if not self.settings.gemini_api_key:
             raise AIServiceError(
                 code="AI_SERVICE_ERROR",
-                message="GEMINI_API_KEY belum dikonfigurasi pada server backend.",
+                message=(
+                    "Layanan analisis AI belum aktif karena GEMINI_API_KEY belum dikonfigurasi "
+                    "di Environment Variables server. Sementara itu, Anda tetap dapat mencoba "
+                    "data [CONTOH] pada halaman Hasil Analisis dan Bandingkan."
+                ),
                 status_code=503,
             )
 
