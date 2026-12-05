@@ -2,6 +2,11 @@
 
 Aplikasi web lintas perangkat (mobile, tablet, desktop) untuk membaca dan memahami label kemasan produk makanan dan minuman menggunakan AI multimodal (Gemini API) tanpa database.
 
+## Live Demo
+
+- **Aplikasi Web:** https://labellens-ai-iota.vercel.app
+- **Status API (`GET /api/health`):** https://labellens-ai-iota.vercel.app/api/health
+
 ## Fitur Utama
 
 - **Upload & Validasi Multi-Foto:** Mendukung drag-and-drop, pemilihan file (JPG, JPEG, PNG, WebP, maks. 10 MB per file), serta kamera perangkat.
